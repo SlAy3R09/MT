@@ -145,3 +145,45 @@ body {
   text-align: center;
   margin-top: 20px;
 }
+#sunny-video {
+  position: fixed; /* Фіксуємо на екрані */
+  right: 0;
+  bottom: 0;
+  min-width: 100%; /* Розтягуємо по ширині */
+  min-height: 100%; /* Розтягуємо по висоті */
+  z-index: -1; /* Ставимо позаду всього контенту (дуже важливо!) */
+  object-fit: cover; /* Щоб відео не розтягувалося, а обрізалося під екран */
+  transition: opacity 1s ease; /* Плавна поява/зникнення */
+  opacity: 0; /* Спочатку прозоре */
+}
+
+/* Спеціальний клас для показу відео */
+#sunny-video.show-video {
+  opacity: 1; /* Стає видимим */
+}
+
+/* Клас для повної зупинки відтворення (допоміжний для JS) */
+.hidden-video {
+  display: none;
+}
+
+/* ТРОХИ ЗМІНИМО СТАРІ СТИЛІ ДЛЯ UX */
+
+/* Робимо фон контейнера напівпрозорим, щоб бачити відео */
+.weather-container {
+  /* ... старі стилі ... */
+  background-color: rgba(30, 30, 30, 0.85); /* Було #1e1e1e, стало напівпрозорим */
+  backdrop-filter: blur(5px); /* Легке розмиття фону за контейнером */
+  position: relative;
+  z-index: 1; /* Контенер вище ніж відео */
+}
+
+/* Якщо відео активно, робимо текст більш контрастним */
+body.video-active .condition,
+body.video-active .forecast-title {
+  color: #ffffff;
+}
+
+body.video-active .weather-details {
+  background-color: rgba(44, 44, 44, 0.6);
+}
