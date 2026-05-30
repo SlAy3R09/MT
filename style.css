@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #121212;
+  color: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.weather-container {
+  background-color: #1e1e1e;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.search-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+#city-input {
+  flex: 1;
+  background-color: #2c2c2c;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+#city-input:focus {
+  background-color: #383838;
+}
+
+#search-btn {
+  background-color: #2c2c2c;
+  border: none;
+  width: 45px;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+#search-btn:hover {
+  background-color: #404040;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Current Weather */
+#current-weather {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#current-weather h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+#current-weather .temp {
+  font-size: 56px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+#current-weather .condition {
+  font-size: 16px;
+  color: #aaaaaa;
+  margin-bottom: 15px;
+}
+
+.weather-details {
+  display: flex;
+  justify-content: space-around;
+  background-color: #2c2c2c;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.weather-details div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Forecast */
+.forecast-title {
+  font-size: 16px;
+  color: #aaaaaa;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.forecast-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forecast-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2c2c2c;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.forecast-item .date {
+  font-size: 14px;
+  width: 80px;
+}
+
+.forecast-item img {
+  width: 30px;
+  height: 30px;
+}
+
+.forecast-item .temp-range {
+  font-weight: 600;
+}
+
+#error-message {
+  color: #ff5252;
+  text-align: center;
+  margin-top: 20px;
+}
