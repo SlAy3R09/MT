@@ -12,15 +12,20 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Контейнер погоди */
 .weather-container {
-  background-color: #1e1e1e;
+  background-color: rgba(30, 30, 30, 0.85); 
+  backdrop-filter: blur(5px); 
   width: 100%;
   max-width: 450px;
   border-radius: 16px;
   padding: 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1; 
 }
 
 .search-section {
@@ -64,7 +69,7 @@ body {
   display: none !important;
 }
 
-/* Current Weather */
+/* Поточна погода */
 #current-weather {
   text-align: center;
   margin-bottom: 30px;
@@ -103,7 +108,7 @@ body {
   gap: 8px;
 }
 
-/* Forecast */
+/* Прогноз погоди */
 .forecast-title {
   font-size: 16px;
   color: #aaaaaa;
@@ -145,40 +150,48 @@ body {
   text-align: center;
   margin-top: 20px;
 }
-#sunny-video {
-  position: fixed; /* Фіксуємо на екрані */
+
+/* Іконка шестерні */
+.settings-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #aaaaaa;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.4s ease, color 0.2s ease;
+  outline: none;
+}
+
+.settings-icon:hover {
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+/* --- ВІДЕО-ФОНИ --- */
+#sunny-video, #cloudy-video, #sunnyAndcloudy-video, #rainy-video, #thunder-video {
+  position: fixed; 
   right: 0;
   bottom: 0;
-  min-width: 100%; /* Розтягуємо по ширині */
-  min-height: 100%; /* Розтягуємо по висоті */
-  z-index: -1; /* Ставимо позаду всього контенту (дуже важливо!) */
-  object-fit: cover; /* Щоб відео не розтягувалося, а обрізалося під екран */
-  transition: opacity 1s ease; /* Плавна поява/зникнення */
-  opacity: 0; /* Спочатку прозоре */
+  min-width: 100%; 
+  min-height: 100%; 
+  z-index: -1; 
+  object-fit: cover; 
+  transition: opacity 1s ease; 
+  opacity: 0; 
 }
 
-/* Спеціальний клас для показу відео */
-#sunny-video.show-video {
-  opacity: 1; /* Стає видимим */
+.show-video {
+  opacity: 1 !important;
 }
 
-/* Клас для повної зупинки відтворення (допоміжний для JS) */
 .hidden-video {
-  display: none;
+  display: none !important;
 }
 
-/* ТРОХИ ЗМІНИМО СТАРІ СТИЛІ ДЛЯ UX */
-
-/* Робимо фон контейнера напівпрозорим, щоб бачити відео */
-.weather-container {
-  /* ... старі стилі ... */
-  background-color: rgba(30, 30, 30, 0.85); /* Було #1e1e1e, стало напівпрозорим */
-  backdrop-filter: blur(5px); /* Легке розмиття фону за контейнером */
-  position: relative;
-  z-index: 1; /* Контенер вище ніж відео */
-}
-
-/* Якщо відео активно, робимо текст більш контрастним */
 body.video-active .condition,
 body.video-active .forecast-title {
   color: #ffffff;
@@ -186,4 +199,126 @@ body.video-active .forecast-title {
 
 body.video-active .weather-details {
   background-color: rgba(44, 44, 44, 0.6);
+}
+
+/* --- СТИЛІ МОДАЛЬНОГО ВІКНА --- */
+#settings-modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; 
+}
+
+.modal-hidden {
+  display: none !important;
+}
+
+.modal-content {
+  background-color: #2c2c2c;
+  color: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: background-color 0.3s ease;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px; right: 20px;
+  background: none; border: none;
+  color: #aaaaaa; font-size: 28px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+}
+
+.modal-content h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+/* --- ТУМБЛЕР (SWITCH) --- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px; height: 26px;
+}
+
+.switch input {
+  opacity: 0; width: 0; height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #555555;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px; width: 18px;
+  left: 4px; bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #4caf50;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* --- ЗМІНА КОЛЬОРІВ ДЛЯ СВІТЛОЇ ТЕМИ (ДЕНЬ) --- */
+body.light-theme {
+  background-color: #f0f2f5;
+  color: #1c1e21;
+}
+
+body.light-theme .weather-container {
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme #city-input,
+body.light-theme #search-btn,
+body.light-theme .weather-details,
+body.light-theme .forecast-item {
+  background-color: #e4e6eb;
+  color: #1c1e21;
+}
+
+body.light-theme .condition,
+body.light-theme .forecast-title {
+  color: #65676b;
+}
+
+body.light-theme .modal-content {
+  background-color: #ffffff;
+  color: #1c1e21;
+}
+
+body.light-theme .close-btn {
+  color: #65676b;
 }

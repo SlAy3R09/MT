@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -8,21 +8,27 @@
     <title>Weather App</title>
   </head>
   <body>
-    <video id="sunny-video" class="hidden-video" muted playsinline>
-      <source src="Web Middle Maker Time/images/(сонце)6173756-uhd_3840_2160_30fps.mp4" type="video/mp4" />
+
+    <button id="settings-btn" class="settings-icon" title="Налаштування">
+      <i class="fas fa-cog"></i>
+    </button>
+
+    <video id="sunny-video" class="hidden-video" muted playsinline loop preload="auto">
+      <source src="files/sun.mp4" type="video/mp4" />
     </video>
-    <video id="cloudy-video" class="hidden-video" muted playsinline>
-      <source src="Web Middle Maker Time/images/(хмари)17311357-uhd_3840_2160_30fps.mp4" type="video/mp4" />
+    <video id="cloudy-video" class="hidden-video" muted playsinline loop preload="auto">
+      <source src="files/clouds.mp4" type="video/mp4" />
     </video>
-    <video id="sunnyAndcloudy-video" class="hidden-video" muted playsinline>
-      <source src="Web Middle Maker Time/images/(сонце з хмарами)10860983-hd_3840_2160_30fps.mp4" type="video/mp4" />
+    <video id="sunnyAndcloudy-video" class="hidden-video" muted playsinline loop preload="auto">
+      <source src="files/sun_and_clouds.mp4" type="video/mp4" />
     </video>
-    <video id="rainy-video" class="hidden-video" muted playsinline>
-      <source src="Web Middle Maker Time/images/(дощ)12096839_3840_2160_25fps.mp4" type="video/mp4" />
+    <video id="rainy-video" class="hidden-video" muted playsinline loop preload="auto">
+      <source src="files/rain.mp4" type="video/mp4" />
     </video>
-    <video id="thunder-video" class="hidden-video" muted playsinline>
-      <source src="Web Middle Maker Time/images/(гроза)8907604-hd_1280_720_30fps.mp4" type="video/mp4" />
+    <video id="thunder-video" class="hidden-video" muted playsinline loop preload="auto">
+      <source src="files/thunder.mp4" type="video/mp4" />
     </video>
+
     <div class="weather-container">
       <header class="search-section">
         <input type="text" id="city-input" placeholder="Введіть місто (напр. Kyiv)" autocomplete="off" />
@@ -33,10 +39,26 @@
         <section id="current-weather"></section>
         
         <h3 class="forecast-title">Прогноз на 3 дні</h3>
-        <section id="forecast" class="forecast-grid"></section>
+        <div id="forecast" class="forecast-grid"></div>
       </main>
 
-      <div id="error-message" class="hidden">Місто не знайдено або сталася помилка.</div>
+      <div id="error-message" class="hidden">Місто не знайдено. Спробуйте ще раз!</div>
+    </div>
+
+    <div id="settings-modal" class="modal-hidden">
+      <div class="modal-content">
+        <button id="close-settings-btn" class="close-btn">&times;</button>
+        
+        <h2>Налаштування</h2>
+        
+        <div class="settings-row">
+          <span>Змінити тему (День/Ніч)</span>
+          <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
     </div>
 
     <script
